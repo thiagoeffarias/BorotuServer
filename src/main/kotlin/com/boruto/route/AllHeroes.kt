@@ -13,12 +13,12 @@ fun Route.getAllHeroes() {
             require(page in 1..5)
 
             call.respond(message = page, status = HttpStatusCode.OK)
-        } catch (e: NumberFormatException) {
+        } catch (_: NumberFormatException) {
             call.respond(
                 message = ApiResponse(success = false, message = "Only number allowed"),
                 status = HttpStatusCode.BadRequest,
             )
-        } catch (e: IllegalArgumentException) {
+        } catch (_: IllegalArgumentException) {
             call.respond(
                 message = ApiResponse(success = false, message = "Heros not found"),
                 status = HttpStatusCode.BadRequest,
